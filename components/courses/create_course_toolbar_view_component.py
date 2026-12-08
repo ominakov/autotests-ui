@@ -1,3 +1,5 @@
+import allure
+
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
@@ -14,6 +16,7 @@ class CreateCourseToolbarViewComponent(BaseComponent):
             page, 'create-course-toolbar-create-course-button', 'Submit course'
         )
 
+    @allure.step("Check visible create course toolbar: title=\"{title}\"")
     def check_visible(self, title: str = 'Create course', is_submit_disabled: bool = True):
         self.title.check_visible()
         self.title.check_have_text(title)
