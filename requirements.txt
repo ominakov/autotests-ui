@@ -3,3 +3,5 @@ playwright==1.65.2
 pytest-playwright==0.10.0
 
 allure-python-commons
+pydantic
+pydantic-settings
