@@ -11,8 +11,6 @@ on:
 jobs:
   run-tests:
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
 
     steps:
       - name: Check out repository
@@ -34,6 +32,29 @@ jobs:
           HEADLESS: 'true'
         run: |
           pytest -m regression --alluredir=allure-results --numprocesses 2  # Запускаем тесты, отмеченные как "regression", генерируем результаты для Allure
+
+      - name: Upload Allure results
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-results
+          path: allure-results
+          retention-days: 7
+
+  publish-report:
+    needs: run-tests
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Download Allure results
+        uses: actions/download-artifact@v8
+        with:
+          name: allure-results
+          path: allure-results
 
       - name: Get Allure history
         uses: actions/checkout@v7
